@@ -1,15 +1,5 @@
 <?php
 
-register_shutdown_function(function() {
-    $error = error_get_last();
-    if ($error !== null) {
-        echo "<div style='background:#222; color:#ff6b6b; padding:20px; font-family:monospace;'>";
-        echo "<h2>🚨 CRITICAL ERROR:</h2><pre>";
-        print_r($error);
-        echo "</pre></div>";
-    }
-});
-
 ini_set('display_errors', '1');
 error_reporting(E_ALL);
 
@@ -42,7 +32,6 @@ foreach ($directories as $dir) {
 $_ENV['APP_STORAGE'] = "$tmpPath/storage";
 $_SERVER['VIEW_COMPILED_PATH'] = "$tmpPath/storage/framework/views";
 
-// 5. ЗАПУСК LARAVEL
 define('LARAVEL_START', microtime(true));
 
 require __DIR__.'/../vendor/autoload.php';
